@@ -62,6 +62,7 @@ The whole thing is **framework-agnostic**: the files assume plain HTML/CSS. In R
 | `components.md` | Copy-paste HTML+CSS: glass nav, unified panel list, card grid, segmented control, tags, buttons, colored CTA, toggle, live dot. |
 | `patterns.md` | Page-level recipes (reading 720 / grid 1080 containers · detail / index / home / form archetypes) + the decision trees. |
 | `motion.md` | Fluid interaction layer for summoned/dismissed surfaces: springs, interruptibility, same-path enter/exit, materialize, reduced-motion. |
+| `app.md` | **App / iOS shell layer** — device frame (exact iPhone spec), status bar, large-title-collapse nav, tab bar, edge-anchored bottom sheet, safe areas, mobile-first rules. Read it when the task is a phone screen. |
 | `checklist.md` | The standalone "done" gate. |
 | `review.md` | Review-mode audit workflow. |
 | `reference.html` | Rendered living style guide — open it in a browser; it's the ground-truth look. |
@@ -87,6 +88,15 @@ The `examples/` folder ships a complete, real page built end-to-end with the ski
 **Responsive** — one `clamp()`-based design; tiers collapse to a single column on mobile, touch targets ≥ 44px.
 
 <img src="examples/screenshots/04-mobile.png" width="300" alt="Mobile — single column">
+
+### App / iOS screens
+
+For phone screens, `app.md` adds the mobile shell the web system doesn't ship: an **exact-spec iPhone device frame** (bezel, Dynamic Island, status bar, home indicator — never hand-rolled), a **large-title nav that collapses on scroll**, a **glass tab bar**, and an **edge-anchored bottom sheet**. The *content* still comes from the core system — so a wallet screen is just: colored-glass balance hero (the one color moment) + a **unified transaction list** with `tabular-nums` (amounts stay grayscale — no green-income "color-by-status" trap) + tab bar. See `examples/wallet.html`.
+
+<p>
+  <img src="examples/screenshots/05-app-wallet.png" width="300" alt="iOS wallet screen — device frame, balance hero, unified transaction list">
+  <img src="examples/screenshots/06-app-sheet.png" width="300" alt="Bottom sheet rising from the edge">
+</p>
 
 ---
 

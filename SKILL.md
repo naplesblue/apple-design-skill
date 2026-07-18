@@ -10,7 +10,7 @@ You are designing in the **latest Apple visual language**: calm, premium, restra
 > One sentence: **Apple light grey-white ground + unified white surfaces + hairline dividers; glass only where layers truly overlap. Restraint is the luxury.**
 
 ## When to use
-- Building any web page / component / app screen meant to feel Apple-grade.
+- Building any web page / component / app screen meant to feel Apple-grade (App / iOS screens: also read `app.md` for the device frame + mobile shell).
 - Redesigning a UI that feels fragmented, "carded", or generic.
 - The user mentions Apple, apple.com, macOS, liquid glass, 苹果风, 液态玻璃, or "clean / premium / minimal".
 
@@ -41,9 +41,10 @@ You are designing in the **latest Apple visual language**: calm, premium, restra
 2. **Drop in `tokens.css`** — the `:root` custom properties. Reference everything via `var(--…)`; never hard-code raw hex/px that a token already names.
 3. **Pick a page recipe from `patterns.md`** — container (720 read / 1080 grid), archetype (detail / index / home / form), and run its decision trees (panel vs cards, glass vs solid, color vs grayscale).
 4. **Compose from `components.md`** — copy the proven snippets (nav, unified panel list, card/grid, segmented pill, tag, button, colored CTA, live dot). Adapt content, keep structure + tokens.
-5. **If the UI has interactive layers** (dialog / sheet / popover / drawer / anything summoned & dismissed) — **read `motion.md`** and apply the fluid-motion treatment: pointer-down feedback, spring-like easing tokens, same-path enter/exit, materialize (blur+scale+opacity together), interruptibility, and the three reduced-* media queries. Static content keeps the tiny motion budget.
-6. **Check against `reference.html`** — open it; your output must look like it belongs on the same page. If a screenshot diverges, fix toward the reference.
-7. **Run the gate** — `checklist.md` (or the condensed self-check below) before claiming done; interactive layers also pass the motion self-check at the end of `motion.md`.
+5. **If it's an App / iOS screen** (mobile mockup, app 原型, anything inside a phone) — **read `app.md`** for the mobile shell the core files don't ship: device frame (exact iPhone spec — never hand-roll the island/status bar/home indicator), large-title-collapse nav, tab bar, edge-anchored bottom sheet, safe areas, touch targets. The *content* still comes from `components.md`; `app.md` is only the shell around it, and the same rules hold (unified panels, glass-on-overlap, grayscale + one accent, no color-by-status on list values).
+6. **If the UI has interactive layers** (dialog / sheet / popover / drawer / anything summoned & dismissed) — **read `motion.md`** and apply the fluid-motion treatment: pointer-down feedback, spring-like easing tokens, same-path enter/exit, materialize (blur+scale+opacity together), interruptibility, and the three reduced-* media queries. Static content keeps the tiny motion budget.
+7. **Check against `reference.html`** — open it; your output must look like it belongs on the same page. If a screenshot diverges, fix toward the reference.
+8. **Run the gate** — `checklist.md` (or the condensed self-check below) before claiming done; interactive layers also pass the motion self-check at the end of `motion.md`; App screens pass the App self-check at the end of `app.md`.
 
 > Portable: these files assume **no framework**. In React/Vue/etc., translate the CSS to your styling system but keep the *exact* token values, the panel-not-cards pattern, and the glass-only-on-overlap rule. Match the visual output; don't copy structure that doesn't fit.
 
@@ -76,5 +77,6 @@ You are designing in the **latest Apple visual language**: calm, premium, restra
 - `patterns.md` — page-level recipes (containers, archetypes) + decision trees.
 - `checklist.md` — the standalone "done" gate.
 - `motion.md` — fluid interaction layer: springs/easing, interruptibility, same-path + anchored origin, materialize, gesture physics, reduced-motion (adapted from emilkowalski/skills apple-design, MIT).
+- `app.md` — App / iOS shell layer: device frame (exact iPhone spec), status bar, large-title-collapse nav, tab bar, edge-anchored bottom sheet, safe areas, mobile-first rules.
 - `review.md` — Review-mode workflow for auditing existing UI.
 - `reference.html` — rendered "living style guide" (open it; your ground truth).

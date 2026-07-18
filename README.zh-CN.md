@@ -62,6 +62,7 @@ git clone https://github.com/naplesblue/apple-design-skill.git \
 | `components.md` | 可直接粘贴的 HTML+CSS：玻璃导航、统一面板列表、卡片网格、分段控件、标签、按钮、彩色 CTA、开关、在线点。 |
 | `patterns.md` | 页面级配方（阅读 720 / 网格 1080 容器 · detail/index/home/form 原型）+ 决策树。 |
 | `motion.md` | 召唤/消失类交互层的流体动效：弹簧、可打断、同路径进出、materialize、reduced-motion。 |
+| `app.md` | **App / iOS 外壳层**——设备框（iPhone 精确规格）、状态栏、大标题折叠导航、tab bar、底边升起 sheet、安全区、移动优先规则。做手机屏时读它。 |
 | `checklist.md` | 独立的「完成」关卡。 |
 | `review.md` | 评审模式的审计流程。 |
 | `reference.html` | 渲染好的活体样式指南——浏览器打开，它就是视觉基准。 |
@@ -87,6 +88,15 @@ git clone https://github.com/naplesblue/apple-design-skill.git \
 **响应式** — 一套 `clamp()` 设计；移动端档位塌成单列，触控目标 ≥ 44px。
 
 <img src="examples/screenshots/04-mobile.png" width="300" alt="移动端 — 单列">
+
+### App / iOS 界面
+
+做手机屏时，`app.md` 补上 web 系统没有的移动外壳：**精确规格的 iPhone 设备框**（bezel、灵动岛、状态栏、home 指示条——绝不手搓）、**滚动折叠的大标题导航**、**玻璃 tab bar**、**从底边升起的 sheet**。*内容*仍来自核心系统——所以一个钱包屏就是：彩色玻璃余额卡（唯一的上色时刻）+ 带 `tabular-nums` 的**统一交易列表**（金额保持灰阶——不踩「收入染绿」的按状态上色陷阱）+ tab bar。见 `examples/wallet.html`。
+
+<p>
+  <img src="examples/screenshots/05-app-wallet.png" width="300" alt="iOS 钱包屏 — 设备框、余额卡、统一交易列表">
+  <img src="examples/screenshots/06-app-sheet.png" width="300" alt="从底边升起的 sheet">
+</p>
 
 ---
 
