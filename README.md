@@ -63,6 +63,7 @@ The whole thing is **framework-agnostic**: the files assume plain HTML/CSS. In R
 | `patterns.md` | Page-level recipes (reading 720 / grid 1080 containers · detail / index / home / form archetypes) + the decision trees. |
 | `motion.md` | Fluid interaction layer for summoned/dismissed surfaces: springs, interruptibility, same-path enter/exit, materialize, reduced-motion. |
 | `app.md` | **App / iOS shell layer** — device frame (exact iPhone spec), status bar, large-title-collapse nav, tab bar, edge-anchored bottom sheet, safe areas, mobile-first rules. Read it when the task is a phone screen. |
+| `icons.md` | **Line-icon layer** — a curated [Lucide](https://lucide.dev)-based inline SVG set (one 24-grid stroke), grayscale `currentColor` with accent only on action/active, a size table, and restraint rules so icons earn their place (no grey squares, no emoji). |
 | `checklist.md` | The standalone "done" gate. |
 | `review.md` | Review-mode audit workflow. |
 | `reference.html` | Rendered living style guide — open it in a browser; it's the ground-truth look. |
@@ -91,7 +92,7 @@ The `examples/` folder ships a complete, real page built end-to-end with the ski
 
 ### App / iOS screens
 
-For phone screens, `app.md` adds the mobile shell the web system doesn't ship: an **exact-spec iPhone device frame** (bezel, Dynamic Island, status bar, home indicator — never hand-rolled), a **large-title nav that collapses on scroll**, a **glass tab bar**, and an **edge-anchored bottom sheet**. The *content* still comes from the core system — so a wallet screen is just: colored-glass balance hero (the one color moment) + a **unified transaction list** with `tabular-nums` (amounts stay grayscale — no green-income "color-by-status" trap) + tab bar. See `examples/wallet.html`.
+For phone screens, `app.md` adds the mobile shell the web system doesn't ship: an **exact-spec iPhone device frame** (bezel, Dynamic Island, status bar, home indicator — never hand-rolled), a **large-title nav that collapses on scroll**, a **glass tab bar** (real line icons from `icons.md` — grayscale, one accent on the active tab), and an **edge-anchored bottom sheet**. The *content* still comes from the core system — so a wallet screen is just: colored-glass balance hero (the one color moment) + a **unified transaction list** with `tabular-nums` (amounts stay grayscale — no green-income "color-by-status" trap) + tab bar. See `examples/wallet.html`.
 
 <p>
   <img src="examples/screenshots/05-app-wallet.png" width="300" alt="iOS wallet screen — device frame, balance hero, unified transaction list">
@@ -116,6 +117,7 @@ Before claiming "done," the output passes a checklist (excerpt):
 ## Credits & license
 
 - **Motion layer** (`motion.md`) is adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) `apple-design` (MIT © Emil Kowalski), itself distilled from Apple's WWDC talks on fluid interfaces and typography.
+- **Icon paths** (`icons.md`) are from [Lucide](https://lucide.dev) (ISC License © Lucide Contributors).
 - Everything else © 2026 naplesblue.
 - **[MIT License](./LICENSE)** — use, modify, ship freely; keep the notice.
 

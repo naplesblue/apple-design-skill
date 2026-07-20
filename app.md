@@ -80,12 +80,18 @@ Compact bar 44 + status 59 = content starts at 103 when pinned. Left = back chev
 
 ## 3. Tab bar (glass, safe-area, one accent)
 
+Real line icons — **read `icons.md`** for the set + rules (grayscale `currentColor`, accent only on the active tab, one 24-grid stroke). Base recipe inlined below; swap the four glyphs to fit the app.
+
 ```html
 <nav class="tabbar">
-  <a class="tab on"><span class="ic"></span>钱包</a>
-  <a class="tab"><span class="ic"></span>卡片</a>
-  <a class="tab"><span class="ic"></span>账户</a>
-  <a class="tab"><span class="ic"></span>我的</a>
+  <a class="tab on">
+    <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><circle cx="17" cy="14.5" r="1.25"/></svg>钱包</a>
+  <a class="tab">
+    <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>卡片</a>
+  <a class="tab">
+    <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>添加</a>
+  <a class="tab">
+    <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>我的</a>
 </nav>
 ```
 ```css
@@ -95,10 +101,10 @@ Compact bar 44 + status 59 = content starts at 103 when pinned. Left = back chev
 .tab{ display:flex; flex-direction:column; align-items:center; gap:3px; width:64px;
   font-size:10px; font-weight:500; color:var(--text-3); text-decoration:none; }
 .tab.on{ color:var(--accent); }              /* active = the one accent */
-.tab .ic{ width:26px; height:26px; }         /* SF Symbol / 24-28px line icon; NOT a filled square in real use */
+.tab .ic{ color:currentColor; }              /* icon inherits the tab color: grey inactive, accent active */
 ```
-- Exactly **one** accent tab (the active one); the rest are `--text-3` grey. Never color multiple tabs.
-- Icons are line-weight SF-Symbol-style (24–28px). Grey filled squares are placeholder-only — swap for real icons (lucide/SF Symbols) before shipping; flag it if left as placeholder.
+- Exactly **one** accent tab (the active one); the rest are `--text-3` grey. Never color multiple tabs. Because `.ic` uses `stroke:currentColor`, the label color drives the icon — no separate icon-color rule.
+- Real Lucide line icons (see `icons.md`); the active tab's ideal is a **filled** variant, single accent color is the acceptable floor. Never leave grey filled squares — that's placeholder slop.
 - `padding-bottom:34px` is the home-indicator safe area — or `max(8px, env(safe-area-inset-bottom))` on device.
 
 ## 4. Bottom sheet (edge-anchored — distinct from the centered modal)

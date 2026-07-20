@@ -63,6 +63,7 @@ git clone https://github.com/naplesblue/apple-design-skill.git \
 | `patterns.md` | 页面级配方（阅读 720 / 网格 1080 容器 · detail/index/home/form 原型）+ 决策树。 |
 | `motion.md` | 召唤/消失类交互层的流体动效：弹簧、可打断、同路径进出、materialize、reduced-motion。 |
 | `app.md` | **App / iOS 外壳层**——设备框（iPhone 精确规格）、状态栏、大标题折叠导航、tab bar、底边升起 sheet、安全区、移动优先规则。做手机屏时读它。 |
+| `icons.md` | **线性图标层**——精选的 [Lucide](https://lucide.dev) 内联 SVG 集（统一 24 格一套 stroke）、默认 `currentColor` 灰阶、只在操作/激活态染 accent、尺寸表，以及「图标要 earn its place」的克制规则（不用灰方块、不用 emoji）。 |
 | `checklist.md` | 独立的「完成」关卡。 |
 | `review.md` | 评审模式的审计流程。 |
 | `reference.html` | 渲染好的活体样式指南——浏览器打开，它就是视觉基准。 |
@@ -91,7 +92,7 @@ git clone https://github.com/naplesblue/apple-design-skill.git \
 
 ### App / iOS 界面
 
-做手机屏时，`app.md` 补上 web 系统没有的移动外壳：**精确规格的 iPhone 设备框**（bezel、灵动岛、状态栏、home 指示条——绝不手搓）、**滚动折叠的大标题导航**、**玻璃 tab bar**、**从底边升起的 sheet**。*内容*仍来自核心系统——所以一个钱包屏就是：彩色玻璃余额卡（唯一的上色时刻）+ 带 `tabular-nums` 的**统一交易列表**（金额保持灰阶——不踩「收入染绿」的按状态上色陷阱）+ tab bar。见 `examples/wallet.html`。
+做手机屏时，`app.md` 补上 web 系统没有的移动外壳：**精确规格的 iPhone 设备框**（bezel、灵动岛、状态栏、home 指示条——绝不手搓）、**滚动折叠的大标题导航**、**玻璃 tab bar**（来自 `icons.md` 的真线性图标——灰阶，只在激活 tab 上一个 accent）、**从底边升起的 sheet**。*内容*仍来自核心系统——所以一个钱包屏就是：彩色玻璃余额卡（唯一的上色时刻）+ 带 `tabular-nums` 的**统一交易列表**（金额保持灰阶——不踩「收入染绿」的按状态上色陷阱）+ tab bar。见 `examples/wallet.html`。
 
 <p>
   <img src="examples/screenshots/05-app-wallet.png" width="300" alt="iOS 钱包屏 — 设备框、余额卡、统一交易列表">
@@ -116,6 +117,7 @@ git clone https://github.com/naplesblue/apple-design-skill.git \
 ## 致谢与许可
 
 - **动效层**（`motion.md`）改编自 [emilkowalski/skills](https://github.com/emilkowalski/skills) 的 `apple-design`（MIT © Emil Kowalski），其本身蒸馏自 Apple WWDC 关于流体界面与排印的演讲。
+- **图标路径**（`icons.md`）取自 [Lucide](https://lucide.dev)（ISC 许可 © Lucide Contributors）。
 - 其余 © 2026 naplesblue。
 - **[MIT 许可证](./LICENSE)**——自由使用、修改、分发；保留声明即可。
 
