@@ -1,100 +1,372 @@
 /* ════════════════════════════════════════════════════════════════
-   Apple Liquid Glass — design tokens
+   Apple Liquid Glass — design tokens & open-canvas primitives (v3)
+   Anti-card edition: open white canvas + full-bleed alternating bands
+   + hairline rhythm. Backward-compatible with all v2 token names.
    Drop into any project. Reference everything via var(--…);
    never hard-code a raw value that a token already names.
    ════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── Neutrals (the interface skeleton) ── */
-  --bg:        #f5f5f7;   /* page ground — COOL grey-white, never warm/cream */
-  --surface:   #ffffff;   /* panels / cards */
-  --hover:     #fbfbfd;   /* row hover tint */
+  /* ── Canvas & Full-Bleed Bands (v3 open-canvas defaults) ── */
+  --canvas:    #ffffff;   /* default Web page ground — open pure white */
+  --band-alt:  #f5f5f7;   /* full-bleed light-grey alternating band */
+  --band-dark: #1d1d1f;   /* full-bleed dark focal / closing band */
+
+  /* ── Neutrals (the interface skeleton; v2-compatible) ── */
+  --bg:        #f5f5f7;   /* App / settings ground & legacy alias for --band-alt */
+  --surface:   #ffffff;   /* elevated containers (settings panels / rare photo cards / sheets) */
+  --hover:     #fbfbfd;   /* subtle row hover tint & native CLS=0 ad slot ground */
   --text:      #1d1d1f;   /* primary text / titles */
   --text-body: #424245;   /* long-form body */
   --text-2:    #6e6e73;   /* secondary / summary / meta */
   --text-3:    #86868b;   /* tertiary / captions */
   --text-4:    #aeaeb2;   /* placeholder / quaternary */
-  --faint:     #d2d2d7;   /* index numbers, arrows, dividers (very light) */
-  --hairline:  rgba(0,0,0,0.07);   /* the divider line — used everywhere */
+  --faint:     #d2d2d7;   /* index numbers, arrows, subtle marks */
+
+  /* ── On-Dark neutrals (inside .band--dark) ── */
+  --text-on-dark:   #f5f5f7;
+  --text-on-dark-2: #a1a1a6;
+  --text-on-dark-3: #86868b;
+
+  /* ── Hairlines (structure without boxes) ── */
+  --hairline:        rgba(0,0,0,0.07);    /* standard internal row divider */
+  --hairline-strong: rgba(0,0,0,0.16);    /* section / table header rule */
+  --hairline-dark:   rgba(255,255,255,0.14); /* divider inside .band--dark */
 
   /* ── Accents (emphasis ONLY — body stays grayscale) ── */
   --accent:      #0071e3;  /* Apple blue — primary action / link / focus */
   --accent-link: #0066cc;  /* link/tag text on tinted ground */
+  --accent-dark: #2997ff;  /* Apple blue on .band--dark */
   --indigo:      #5e5ce6;  /* gradient 2nd stop / supporting */
   --x-blue:      #1d9bf0;  /* platform / brand mark (e.g. X) */
   --heat:        #ff6b00;  /* heat / "hottest" accent */
   --heat-bg:     rgba(255,107,0,0.1);
   --live:        #30d158;  /* live / online (pulsing dot) */
 
-  /* ── Signature gradients (hero / CTA / placeholder art ONLY) ── */
-  --grad-blue: linear-gradient(135deg, #0a84ff 0%, #5e5ce6 100%);
-  --grad-warm: linear-gradient(135deg, #ff9f0a 0%, #ff375f 100%);
-  --grad-green:linear-gradient(135deg, #30d158 0%, #0a84ff 100%);
-  --grad-cta:  linear-gradient(135deg, #0071e3 0%, #5e5ce6 100%);
+  /* ── Signature gradients (hero / CTA / focal art ONLY) ── */
+  --grad-blue:  linear-gradient(135deg, #0a84ff 0%, #5e5ce6 100%);
+  --grad-warm:  linear-gradient(135deg, #ff9f0a 0%, #ff375f 100%);
+  --grad-green: linear-gradient(135deg, #30d158 0%, #0a84ff 100%);
+  --grad-cta:   linear-gradient(135deg, #0071e3 0%, #5e5ce6 100%);
 
-  /* ── Type ── */
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
-          'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  /* ── Type (system stacks; standard weights 400 / 500 / 600 / 700 ONLY) ── */
+  --font:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+             'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-en: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+             'Helvetica Neue', sans-serif;
+  --font-zh: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+             'SF Pro Text', 'Microsoft YaHei', sans-serif;
+  --mono:    ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* ── Radius (semantic tiers — don't invent in-between values) ── */
+  /* ── Optical typography defaults (overridden by :lang(en) / :lang(zh) below) ── */
+  --size-display: clamp(2.25rem, 5.5vw, 3.75rem); /* L1 focal headline (>= 2.5x body) */
+  --lh-h1:        1.15;
+  --lh-body:      1.75;
+  --track-h1:     -0.025em;
+  --track-body:   0;
+  --track-micro:  0.02em;   /* 11–12px micro-labels: +0.01em ~ +0.04em */
+
+  /* ── Radius (semantic tiers — concentric inner: max(6px, R_outer - padding)) ── */
   --r-pill:  999px;  /* pills / segmented controls / tags / buttons */
   --r-chip:  6px;    /* tiny marks (platform badge, brand monogram) */
-  --r-thumb: 12px;   /* thumbnails / small squares */
-  --r-card:  18px;   /* standard card */
-  --r-panel: 22px;   /* large panel / section container */
-  --r-hero:  26px;   /* hero / CTA / focal card */
-  --r-sheet: 16px;   /* overlay sheet/modal buttons — between thumb and card, for stacked full-width actions */
+  --r-thumb: 12px;   /* thumbnails / small squares / open-list media */
+  --r-sheet: 16px;   /* overlay sheet/modal buttons — stacked full-width actions */
+  --r-card:  18px;   /* rare photo card (earned by real photography only) */
+  --r-panel: 22px;   /* App settings group / form panel / overlay container */
+  --r-hero:  26px;   /* hero art / colored CTA / modal sheet */
 
   /* ── Shadow (two-layer: tight contact + soft spread; never one hard shadow) ── */
   --sh-card:    0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.05);
   --sh-panel:   0 1px 3px rgba(0,0,0,0.05), 0 14px 40px rgba(0,0,0,0.05);
   --sh-lift:    0 12px 32px rgba(0,0,0,0.1);          /* hover lift, with translateY(-3px) */
   --sh-cta:     0 20px 54px rgba(0,113,227,0.24);     /* colored CTA — tinted shadow */
-  --sh-overlay: 0 2px 8px rgba(0,0,0,0.10), 0 30px 80px rgba(0,0,0,0.24); /* modal/sheet/popover — deeper than panel, still two-layer */
+  --sh-overlay: 0 2px 8px rgba(0,0,0,0.10), 0 30px 80px rgba(0,0,0,0.24); /* modal/sheet/popover */
+  --sh-glass-edge: inset 0 1px 0 rgba(255,255,255,0.65); /* light-catching top rim on glass */
 
   /* ── Component greys (semantic — don't hand-pick a one-off grey) ── */
   --track:  #e8e8ed;  /* progress/meter track, toggle-off track — visible-but-quiet fill grey */
 
-  /* ── Layout ── */
-  --max-read: 720px;   /* reading column */
-  --max-grid: 1080px;  /* grid / dense column */
-  --pad-x:    22px;    /* container side padding */
+  /* ── Layout & Macro Rhythm ── */
+  --max-read:      720px;   /* reading column */
+  --max-grid:      1080px;  /* grid / open-canvas showcase column */
+  --max-editorial: 1120px;  /* editorial two-column: 720px body + 56px gap + 300px sticky rail */
+  --pad-x:         22px;    /* container side padding */
+  --space-section: clamp(56px, 8vw, 96px); /* macro band breathing room (>= 2x inner spacing) */
+  --space-inner:   clamp(20px, 3vw, 32px); /* internal rhythm inside a band */
+
+  /* ── Motion easing (see motion.md) — spring-like curves, CSS-first ── */
+  --ease-spring:    cubic-bezier(0.32, 0.72, 0, 1); /* enter: sheets/dialogs/popovers (~400ms) */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);  /* small moves: hover, segmented slide (~200ms) */
 }
 
-/* Base reset + page ground (optional — include if not already set) */
+/* ── Optical sizing & bilingual typography split ── */
+html {
+  font-optical-sizing: auto;
+}
+:lang(en) {
+  font-family: var(--font-en);
+  --lh-h1:      1.08;
+  --lh-body:    1.65;
+  --track-h1:   -0.028em;
+  --track-body: 0;
+}
+:lang(zh) {
+  font-family: var(--font-zh);
+  --lh-h1:      1.18;
+  --lh-body:    1.85;
+  --track-h1:   -0.018em;
+  --track-body: 0.005em;
+}
+
+/* Base reset + open white canvas (optional — include if not already set) */
 /*
-*  { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  background: var(--bg); color: var(--text); font-family: var(--font);
+  background: var(--canvas); color: var(--text); font-family: var(--font);
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
+  line-height: var(--lh-body); letter-spacing: var(--track-body);
 }
 */
 
-/* Liquid-glass frost — ONLY on sticky nav / overlay / colored-CTA labels */
+/* ════════════════════════════════════════════════════════════════
+   v3 Open-Canvas & Anti-Card Primitives (zero shadows, zero boxes)
+   ════════════════════════════════════════════════════════════════ */
+
+/* 1. Full-Bleed Band Shell — rhythm by surface alternation, not boxed cards */
+.band {
+  width: 100%;
+  background: var(--canvas);
+  color: var(--text);
+  padding: var(--space-section) 0;
+}
+.band--alt {
+  background: var(--band-alt);
+}
+.band--dark {
+  background: var(--band-dark);
+  color: var(--text-on-dark);
+}
+.band-inner {
+  max-width: var(--max-grid);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+.band-inner--read {
+  max-width: var(--max-read);
+}
+.band-inner--editorial {
+  max-width: var(--max-editorial);
+}
+
+/* 2. Naked Stat Strip — typographic KPIs with vertical hairlines (no metric cards) */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline);
+}
+.stat-item {
+  padding: 22px 24px 22px 0;
+}
+.stat-item + .stat-item {
+  padding-left: 24px;
+  border-left: 1px solid var(--hairline);
+}
+.stat-val {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.stat-label {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+.band--dark .stat-strip {
+  border-top-color: var(--hairline-dark);
+  border-bottom-color: var(--hairline-dark);
+}
+.band--dark .stat-item + .stat-item { border-left-color: var(--hairline-dark); }
+.band--dark .stat-val { color: var(--text-on-dark); }
+.band--dark .stat-label { color: var(--text-on-dark-2); }
+
+/* 3. Asymmetric Lead Grid — 1.35fr dominant lead + 1fr stacked hairline secondary */
+.lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+}
+.lead-stack {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline-strong);
+}
+.lead-item {
+  display: block;
+  padding: 22px 0;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+  transition: opacity 0.15s ease;
+}
+.lead-item:hover { opacity: 0.78; }
+
+/* 4. Open Hairline List — directly on canvas, zero box, zero shadow */
+.open-list {
+  border-top: 2px solid var(--text);
+}
+.open-row {
+  display: block;
+  padding: 20px 0;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 0.15s ease;
+}
+.open-row:hover {
+  background: var(--hover);
+}
+.open-row--media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  gap: 24px;
+  align-items: center;
+}
+.band--alt .open-row:hover {
+  background: rgba(255,255,255,0.55);
+}
+.band--dark .open-list {
+  border-top-color: var(--text-on-dark);
+}
+.band--dark .open-row {
+  color: var(--text-on-dark);
+  border-bottom-color: var(--hairline-dark);
+}
+.band--dark .open-row:hover {
+  background: rgba(255,255,255,0.04);
+}
+
+/* 5. Editorial Split — 4fr sticky heading/lede + 7fr open prose or spec table */
+.ed-split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(24px, 4.5vw, 56px);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .stat-strip { grid-template-columns: 1fr 1fr; }
+  .stat-item { padding: 18px 14px 18px 0; }
+  .stat-item + .stat-item { padding-left: 0; border-left: none; }
+  .stat-item:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--hairline); }
+  .stat-item:nth-child(n+3) { border-top: 1px solid var(--hairline); }
+  .lead-grid,
+  .ed-split,
+  .open-row--media {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ── Liquid-glass frost — ONLY on sticky nav / overlay / colored-CTA labels ── */
 .glass-nav {
-  background: rgba(245,245,247,0.72);
+  background: rgba(255,255,255,0.78);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid transparent;
+  box-shadow: var(--sh-glass-edge);
+  transition: border-color 0.3s var(--ease-out-quart), box-shadow 0.3s var(--ease-out-quart);
+}
+.glass-nav.scrolled {
+  border-bottom-color: var(--hairline);
+  box-shadow: var(--sh-glass-edge), 0 1px 12px rgba(0,0,0,0.04);
+}
+.glass-sheet {           /* floating modal / sheet / popover */
+  background: rgba(245,245,247,0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--sh-glass-edge), var(--sh-overlay);
 }
 .glass-chip {            /* glass element ON a colored ground (needs blur orbs behind) */
   background: rgba(255,255,255,0.16);
   border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* Live/online pulsing dot */
+/* ── Instant pointer-down press feedback (zero-latency response) ── */
+.pressable:active,
+button:active,
+.seg button:active,
+.card:active {
+  transform: scale(0.97);
+  transition: transform 100ms ease-out;
+}
+
+/* ── Live/online pulsing dot ── */
 @keyframes pulse-dot {
   0%   { box-shadow: 0 0 0 0 rgba(48,209,88,0.5); }
   70%  { box-shadow: 0 0 0 7px rgba(48,209,88,0); }
   100% { box-shadow: 0 0 0 0 rgba(48,209,88,0); }
 }
 
-/* Motion easing (see motion.md) — spring-like curves, CSS-first */
-:root {
-  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);   /* enter: sheets/dialogs/popovers (~400ms) */
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /* small moves: hover, segmented slide (~200ms) */
+/* ── Gentle accessibility — three independent signals (never nuclear 0.01ms) ── */
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active,
+  button:active,
+  .seg button:active,
+  .card:hover,
+  .card:active,
+  .glass-sheet {
+    transform: none !important;
+  }
+  .glass-sheet {
+    transition: opacity 200ms ease, background-color 200ms ease, color 200ms ease;
+  }
+  .live-dot {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-nav {
+    background: var(--canvas);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .glass-sheet {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .glass-chip {
+    background: rgba(255,255,255,0.92);
+    color: var(--text);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --hairline: rgba(0,0,0,0.22);
+    --hairline-strong: rgba(0,0,0,0.45);
+  }
+  .card,
+  .panel,
+  .glass-sheet {
+    border: 1px solid rgba(0,0,0,0.22);
+  }
+  .glass-nav {
+    background: var(--canvas);
+    border-bottom-color: rgba(0,0,0,0.22);
+  }
 }
